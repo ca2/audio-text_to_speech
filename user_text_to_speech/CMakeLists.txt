@@ -39,7 +39,7 @@ endif()
 add_dependencies(${PROJECT_NAME} ${text_to_speech_provider_dependencies})
 add_dependencies(static_${PROJECT_NAME} ${text_to_speech_provider_dependencies})
 
-if (NOT ${NO_PRECOMPILED_HEADER})
+if (${USE_PRECOMPILED_HEADER})
 
     target_precompile_headers(${PROJECT_NAME} PRIVATE platform.h)
     target_precompile_headers(static_${PROJECT_NAME} PRIVATE platform.h)
