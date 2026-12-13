@@ -169,6 +169,9 @@ namespace user_text_to_speech
 #ifdef WINDOWS
          straTts.add("sapi"_ansi);
 #endif
+#ifdef CA2_HAS_LIBSPEECHD
+         straTts.add("libspeechd"_ansi);
+#endif
 #ifdef UNIVERSAL_WINDOWS
          straTts.add("speech_synthesis"_ansi);
 #endif

@@ -1,5 +1,38 @@
 #pragma once
 
+#include "_.h"
+#include "aqua/audio/speaker.h"
+#include "nano_speech_libspeechd/speech.h"
+
+namespace text_to_speech_libspeechd
+{
+
+   class CLASS_DECL_TEXT_TO_SPEECH_LIBSPEECHD speaker :
+      virtual public ::text_to_speech::speaker
+   {
+   public:
+
+      void speak(const ::scoped_string & text) override;
+
+      void speak(const ::scoped_string & language, const ::scoped_string & text, enum_synchronicity synchronicity = e_synchronicity_asynchronous) override;
+
+      void speak(const ::scoped_string & attributes, const ::scoped_string & language, const ::scoped_string & text, enum_synchronicity synchronicity = e_synchronicity_asynchronous) override;
+
+      bool is_speaking(const ::scoped_string & language) override;
+
+      void stop(const ::scoped_string & language) override;
+
+   private:
+
+      ::libspeechd::nano::speech::speech m_speech;
+
+   };
+
+} // namespace text_to_speech_libspeechd
+
+#if 0 // Original SAPI source for reference.
+#pragma once
+
 
 #include "acme/prototype/collection/string_map.h"
 #include "aqua/audio/speaker.h"
@@ -63,6 +96,4 @@ namespace text_to_speech_sapi
 
 
 } // namespace text_to_speech
-
-
-
+#endif

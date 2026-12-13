@@ -36,6 +36,11 @@ set(text_to_speech_provider_dependencies
 if(WIN32)
    list(APPEND text_to_speech_provider_dependencies text_to_speech_sapi)
 endif()
+if(TARGET text_to_speech_libspeechd)
+   list(APPEND text_to_speech_provider_dependencies text_to_speech_libspeechd)
+   target_compile_definitions(${PROJECT_NAME} PRIVATE CA2_HAS_LIBSPEECHD)
+   target_compile_definitions(static_${PROJECT_NAME} PRIVATE CA2_HAS_LIBSPEECHD)
+endif()
 add_dependencies(${PROJECT_NAME} ${text_to_speech_provider_dependencies})
 add_dependencies(static_${PROJECT_NAME} ${text_to_speech_provider_dependencies})
 

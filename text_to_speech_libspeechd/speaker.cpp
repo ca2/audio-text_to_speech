@@ -1,5 +1,49 @@
 #include "platform.h"
 #include "speaker.h"
+
+namespace text_to_speech_libspeechd
+{
+
+   void speaker::speak(const ::scoped_string & text)
+   {
+
+      speak("", text);
+
+   }
+
+   void speaker::speak(const ::scoped_string & language, const ::scoped_string & text, enum_synchronicity synchronicity)
+   {
+
+      m_speech.speak_text(text, language, e_gender_none, synchronicity == e_synchronicity_synchronous);
+
+   }
+
+   void speaker::speak(const ::scoped_string &, const ::scoped_string & language, const ::scoped_string & text, enum_synchronicity synchronicity)
+   {
+
+      speak(language, text, synchronicity);
+
+   }
+
+   bool speaker::is_speaking(const ::scoped_string & language)
+   {
+
+      return m_speech.is_speaking(language);
+
+   }
+
+   void speaker::stop(const ::scoped_string & language)
+   {
+
+      m_speech.stop(language);
+
+   }
+
+} // namespace text_to_speech_libspeechd
+
+#if 0 // Original SAPI source for reference.
+#include "platform.h"
+#include "speaker.h"
 #include "acme/filesystem/file/memory_file.h"
 #include "acme/nano/nano.h"
 #include "acme/parallelization/synchronous_lock.h"
@@ -773,6 +817,4 @@ namespace text_to_speech_sapi
 
 
 } // namespace text_to_speech_sapi
-
-
-
+#endif

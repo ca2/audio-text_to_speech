@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(text_to_speech_sapi CXX)
+project(text_to_speech_speech_synthesis CXX)
 
 
 list(APPEND library_source
